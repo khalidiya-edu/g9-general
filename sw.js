@@ -6,7 +6,7 @@
    - every network request has a timeout and 2 retries; if nothing is reachable the student gets a clear page, never an endless spinner;
    - text files are gzipped before encryption (about 5x smaller downloads); ciphertext is cached per build, plain bytes only live in memory. */
 const BASE = new URL(self.registration.scope).pathname, META = 'enc-meta';
-const BYPASS = /^(go\.html|sw\.js|boot\.js|404\.html|v\.txt|enc\/|pages\/|sources\/)/;   // pages/ and sources/ are published open: the host serves them directly
+const BYPASS = /^(go\.html|sw\.js|boot\.js|404\.html|v\.txt|enc\/|pages\/|sources\/)|\.mp4$/i;   // pages/, sources/ and every video are published open: the host serves (and streams) them directly
 const ZEXT = new Set(['js', 'css', 'html', 'json', 'svg', 'txt']);
 const MIME = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
   woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', mp3: 'audio/mpeg', mp4: 'video/mp4', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
